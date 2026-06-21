@@ -1,0 +1,11 @@
+# Catch (Cloud) — Render 배포 설정
+# 이 파일이 저장소에 있으면 Render가 설정을 자동으로 읽어옵니다.
+services:
+  - type: web
+    name: catch-downloader
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    # 무료 플랜은 15분간 요청이 없으면 잠들고, 다음 요청 때 깨어납니다(30~60초).
+    healthCheckPath: /health
+    autoDeploy: true
